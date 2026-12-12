@@ -227,7 +227,7 @@ def err(msg):
 
 
 def pause():
-    pass
+    safe_input(f"\n{C.DIM}Press Enter to continue...{C.RESET}")
 
 
 def clear_screen():
@@ -3299,6 +3299,8 @@ def action_adopt(conn):
             print()
             if ready:
                 print(" [r] Register discovered manual mods in DB")
+            if vanilla_skipped:
+                print(f" [i] View {vanilla_skipped} vanilla/DLC file(s) skipped")
             print(" [0] Back to menu")
             act = safe_input(f"{C.BOLD}> {C.RESET}", allow_cancel=True).strip().lower()
             if act in ("0", ""):
